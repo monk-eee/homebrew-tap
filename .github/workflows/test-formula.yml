@@ -1,0 +1,27 @@
+name: Test Formula
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install and test starling formula from local tap
+        run: |
+          TAP_DIR="$(brew --repository)/Library/Taps/monk-eee/homebrew-tap"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
+          brew audit --formula monk-eee/tap/starling
+          brew install --verbose --build-from-source monk-eee/tap/starling
+          brew test --verbose monk-eee/tap/starling
