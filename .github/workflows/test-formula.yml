@@ -22,6 +22,7 @@ jobs:
           TAP_DIR="$(brew --repository)/Library/Taps/monk-eee/homebrew-tap"
           mkdir -p "$(dirname "$TAP_DIR")"
           ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
+          brew trust monk-eee/tap
           brew audit --formula monk-eee/tap/starling
           brew install --verbose --build-from-source monk-eee/tap/starling
           brew test --verbose monk-eee/tap/starling
