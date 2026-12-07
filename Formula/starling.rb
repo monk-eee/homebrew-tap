@@ -1,7 +1,6 @@
 class Starling < Formula
   desc "MCP workload runner, conformance checker, and live performance dashboard"
   homepage "https://github.com/monk-eee/starling"
-  version "0.5.1"
   license "MIT"
 
   on_macos do
