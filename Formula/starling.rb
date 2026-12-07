@@ -5,23 +5,23 @@ class Starling < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/monk-eee/starling/releases/download/v0.6.0/starling-0.6.0-aarch64-apple-darwin.tar.gz"
-      sha256 "7548fff7bc219fb61d84c75dd75fff9e5eabd040f5c46b24f04f088aa70a004f"
+      url "https://github.com/monk-eee/starling/releases/download/v0.7.0/starling-0.7.0-aarch64-apple-darwin.tar.gz"
+      sha256 "7e7decfbf1503d757ac5687bca95da1e7edf21675e1bc6ca2a46a37063556518"
     end
     on_intel do
-      url "https://github.com/monk-eee/starling/releases/download/v0.6.0/starling-0.6.0-x86_64-apple-darwin.tar.gz"
-      sha256 "52528764e844a2ef85cb02d051725613b60551c266d7648d917e69452b932b3f"
+      url "https://github.com/monk-eee/starling/releases/download/v0.7.0/starling-0.7.0-x86_64-apple-darwin.tar.gz"
+      sha256 "77c0a7c14a97b8aa20c877e60e80c7f127a98a112e50052cca3fc7c448dfe4b3"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/monk-eee/starling/releases/download/v0.6.0/starling-0.6.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "f055a55c7920aab6f4f87480479896e8513ddc324a5e9b3f00a2d9dc69b44aa9"
+      url "https://github.com/monk-eee/starling/releases/download/v0.7.0/starling-0.7.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "17953827d31062c2914c43eecaa22e605b0e5910bec77f53942bacce290c83c3"
     end
     on_intel do
-      url "https://github.com/monk-eee/starling/releases/download/v0.6.0/starling-0.6.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "31c4948868b374b3554faed194ed79bf9afe17dde93e227492d5f38a8a074ef7"
+      url "https://github.com/monk-eee/starling/releases/download/v0.7.0/starling-0.7.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "db5a487e64e6d357651200751e06ebd7a7b288301db03d3df9d921794908125a"
     end
   end
 
