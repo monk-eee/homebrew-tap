@@ -16,7 +16,7 @@ brew install azuniverse azuifer azcipher azbus
 | `azuniverse` | [Azuniverse](https://github.com/monk-eee/azuniverse) shared local host (identity, CA, discovery, clock, UI) | `0.2.1` |
 | `azuifer` | [Azuifer](https://github.com/monk-eee/azuifer) local Azure Storage emulator | `0.5.0` |
 | `azcipher` | [Azcipher](https://github.com/monk-eee/azcipher) local Azure Key Vault emulator | `0.1.0` |
-| `azbus` | [Azbus](https://github.com/monk-eee/azbus) local Azure Service Bus emulator | `0.1.0` |
+| `azbus` | [Azbus](https://github.com/monk-eee/azbus) local Azure Service Bus emulator | `0.1.1` |
 
 Launch the full stack under one clock and identity:
 
