@@ -17,12 +17,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Install and test starling formula from local tap
+      - name: Audit, install, and test formulae from local tap
         run: |
           TAP_DIR="$(brew --repository)/Library/Taps/monk-eee/homebrew-tap"
           mkdir -p "$(dirname "$TAP_DIR")"
           ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
           brew trust monk-eee/tap
-          brew audit --formula monk-eee/tap/starling
-          brew install --verbose --build-from-source monk-eee/tap/starling
-          brew test --verbose monk-eee/tap/starling
+          for formula in starling azuniverse azuifer azcipher azbus; do
+            echo "=== Testing monk-eee/tap/$formula ==="
+            brew audit --formula "monk-eee/tap/$formula"
+            brew install --verbose "monk-eee/tap/$formula"
+            brew test --verbose "monk-eee/tap/$formula"
+          done
