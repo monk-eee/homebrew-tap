@@ -5,23 +5,23 @@ class Azuifer < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/monk-eee/azuifer/releases/download/v0.5.2/azuifer-0.5.2-aarch64-apple-darwin.tar.gz"
-      sha256 "035656fbcfbda9667e3af3b76485ebf6e2aba55952ab88099edfd6f31916bd27"
+      url "https://github.com/monk-eee/azuifer/releases/download/v0.5.3/azuifer-0.5.3-aarch64-apple-darwin.tar.gz"
+      sha256 "051330f802e599bcd7b3a0761568ece89cd539f1349e13a11e6ba5a7f9fa696e"
     end
     on_intel do
-      url "https://github.com/monk-eee/azuifer/releases/download/v0.5.2/azuifer-0.5.2-x86_64-apple-darwin.tar.gz"
-      sha256 "a76e02fd7df70f8432d80aa07253f16e313c05d77fef906505bdfeffc7ba3273"
+      url "https://github.com/monk-eee/azuifer/releases/download/v0.5.3/azuifer-0.5.3-x86_64-apple-darwin.tar.gz"
+      sha256 "c086ffb50b8a7c3c00465fd436909c6db381ef014369e52e8fcc7c9392444708"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/monk-eee/azuifer/releases/download/v0.5.2/azuifer-0.5.2-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "bfe4dfc747507d4e65064fd575ec34230a09c6223e4693b025d9fc7a7ed1997e"
+      url "https://github.com/monk-eee/azuifer/releases/download/v0.5.3/azuifer-0.5.3-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "3bd308b74b16488bb33e60349512967bc0d0d6c66853868ac915e4da37091000"
     end
     on_intel do
-      url "https://github.com/monk-eee/azuifer/releases/download/v0.5.2/azuifer-0.5.2-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "ec53d0122d9e3d45025fd95f590a05f8bb3dcb73ea6444c3fea964d5bbc48d26"
+      url "https://github.com/monk-eee/azuifer/releases/download/v0.5.3/azuifer-0.5.3-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "647961ecb2dc7198169b1c5ed17455bc26c6df56ed39e68334e8ce16da3f7b28"
     end
   end
 
