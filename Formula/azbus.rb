@@ -5,23 +5,23 @@ class Azbus < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/monk-eee/azbus/releases/download/v0.1.2/azbus-0.1.2-aarch64-apple-darwin.tar.gz"
-      sha256 "98f3cf51cc505f66aff60bf3e3ecc8dac06ed64179f37599d54c2116f99da166"
+      url "https://github.com/monk-eee/azbus/releases/download/v0.1.3/azbus-0.1.3-aarch64-apple-darwin.tar.gz"
+      sha256 "716e5b8e5d66994979f593225dcb716f6501c0831735171bf07b39ab8851808d"
     end
     on_intel do
-      url "https://github.com/monk-eee/azbus/releases/download/v0.1.2/azbus-0.1.2-x86_64-apple-darwin.tar.gz"
-      sha256 "198fbb13d8f6117befb5abfd0517b2383fd5d3f86a764c18fccdee33bd788679"
+      url "https://github.com/monk-eee/azbus/releases/download/v0.1.3/azbus-0.1.3-x86_64-apple-darwin.tar.gz"
+      sha256 "46f5ded1282b9e6c03ce5d17d4265f6c701fcfc68002b018a38a3affab52f311"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/monk-eee/azbus/releases/download/v0.1.2/azbus-0.1.2-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "46eff6473dfe377554635975167b45ecafc23b23dabd926a7c754f8cb0720acd"
+      url "https://github.com/monk-eee/azbus/releases/download/v0.1.3/azbus-0.1.3-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "004f300630a1918196c726333255fa11450004c5cba30e9348c9a1a736146607"
     end
     on_intel do
-      url "https://github.com/monk-eee/azbus/releases/download/v0.1.2/azbus-0.1.2-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "2efdb3948af71139e25d636f5ea8754dccdda160000ddd3d5f0fd67464f38283"
+      url "https://github.com/monk-eee/azbus/releases/download/v0.1.3/azbus-0.1.3-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "9a34f83c48add4f033f52a2b9e6253d279172f5164533c72a838c5bdae153f0f"
     end
   end
 
