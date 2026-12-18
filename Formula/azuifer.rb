@@ -1,7 +1,6 @@
 class Azuifer < Formula
   desc "Local Azure Storage data-plane emulator"
   homepage "https://github.com/monk-eee/azuifer"
-  version "0.5.2"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
