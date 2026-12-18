@@ -1,27 +1,27 @@
 class Azuniverse < Formula
-  desc "Optional host and local workbench UI for the az* Azure emulator family"
+  desc "Local host for the az* emulator family: identity, CA, discovery, clock, UI"
   homepage "https://github.com/monk-eee/azuniverse"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     on_arm do
-      url "https://github.com/monk-eee/azuniverse/releases/download/v0.3.0/azuniverse-0.3.0-aarch64-apple-darwin.tar.gz"
-      sha256 "f133b8343d931c8610ae00d752bc3fef5b2ed2957acadda4295f5303454b083d"
+      url "https://github.com/monk-eee/azuniverse/releases/download/v0.3.1/azuniverse-0.3.1-aarch64-apple-darwin.tar.gz"
+      sha256 "fed855207a0cf8d07b98fe0d664a3cd7759f853e12976870328f0c0176b4fd6a"
     end
     on_intel do
-      url "https://github.com/monk-eee/azuniverse/releases/download/v0.3.0/azuniverse-0.3.0-x86_64-apple-darwin.tar.gz"
-      sha256 "e90714a154c42a9dbaa3367afe15d2d3d50c539276e06cecbaf940b9535eccd9"
+      url "https://github.com/monk-eee/azuniverse/releases/download/v0.3.1/azuniverse-0.3.1-x86_64-apple-darwin.tar.gz"
+      sha256 "7561b94f4ed2b46102fbbad57473a570757be0eceeaf4e1650ffe3d0abec8d44"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/monk-eee/azuniverse/releases/download/v0.3.0/azuniverse-0.3.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "9d1d736f3c1bd482e3df13e3857bc40b6c8ef6a7f552e3b25bfd620804684727"
+      url "https://github.com/monk-eee/azuniverse/releases/download/v0.3.1/azuniverse-0.3.1-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "096c912e0572a6782f2d18fd4c8ffa6f6dcaa888457b18c351ac654225298af0"
     end
     on_intel do
-      url "https://github.com/monk-eee/azuniverse/releases/download/v0.3.0/azuniverse-0.3.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "c17fcaf76fcbf963c40303e6da29907cf4cc31142b66d275cde9342538586afa"
+      url "https://github.com/monk-eee/azuniverse/releases/download/v0.3.1/azuniverse-0.3.1-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "da1f4a708358ca219c8fe1163234b23a6704b990fd18269607b0957c71dd3d5d"
     end
   end
 
