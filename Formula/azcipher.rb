@@ -1,7 +1,7 @@
 class Azcipher < Formula
   desc "Local Azure Key Vault data-plane emulator"
   homepage "https://github.com/monk-eee/azcipher"
-  license "MIT OR Apache-2.0"
+  license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     on_arm do
