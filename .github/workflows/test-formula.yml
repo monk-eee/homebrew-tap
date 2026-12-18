@@ -23,7 +23,7 @@ jobs:
           mkdir -p "$(dirname "$TAP_DIR")"
           ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
           brew trust monk-eee/tap
-          for formula in starling azuniverse azuifer azcipher azbus; do
+          for formula in starling azuniverse azuifer azcipher azbus azguard azcrate; do
             echo "=== Testing monk-eee/tap/$formula ==="
             brew audit --formula "monk-eee/tap/$formula"
             brew install --verbose "monk-eee/tap/$formula"
