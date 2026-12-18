@@ -1,27 +1,28 @@
 class Azcipher < Formula
   desc "Local Azure Key Vault data-plane emulator"
   homepage "https://github.com/monk-eee/azcipher"
-  license any_of: ["MIT", "Apache-2.0"]
+  version "0.2.0"
+  license "MIT OR Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/monk-eee/azcipher/releases/download/v0.1.0/azcipher-0.1.0-aarch64-apple-darwin.tar.gz"
-      sha256 "0fc7c231de1eed2eaa647029af9b0824c41390e9015cd5750f0deea1a4946ed6"
+      url "https://github.com/monk-eee/azcipher/releases/download/v0.2.0/azcipher-0.2.0-aarch64-apple-darwin.tar.gz"
+      sha256 "51a41286cb3465ece323456ba530dc864a542e96a8c418336c9ea3b10d54a10e"
     end
     on_intel do
-      url "https://github.com/monk-eee/azcipher/releases/download/v0.1.0/azcipher-0.1.0-x86_64-apple-darwin.tar.gz"
-      sha256 "c47f12abe620d769804d8587443bb4c212d59666ee9ff1caacb9b3ddda5b38ff"
+      url "https://github.com/monk-eee/azcipher/releases/download/v0.2.0/azcipher-0.2.0-x86_64-apple-darwin.tar.gz"
+      sha256 "b5cf4e95444df9fb7dbbfe12c0948cfc04225f2d3c292bbb599af158431d3fc8"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/monk-eee/azcipher/releases/download/v0.1.0/azcipher-0.1.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "8f9733c1b5bc9e1f73d8bdadc7d4b4f05dbda997dfc29e17a6260de4933ba5f6"
+      url "https://github.com/monk-eee/azcipher/releases/download/v0.2.0/azcipher-0.2.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "372b57bb04793330dfa0b83ce289ccad63e6e340433a83ba98115a6d5c047328"
     end
     on_intel do
-      url "https://github.com/monk-eee/azcipher/releases/download/v0.1.0/azcipher-0.1.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "eb89e1c1108fdcd0afc9907b871327b6d524f949cec59215d8b73ffb6fead51a"
+      url "https://github.com/monk-eee/azcipher/releases/download/v0.2.0/azcipher-0.2.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "198744808d352694187de36cb1a4b2b524c5686518196c75a605ee994d241dc1"
     end
   end
 
