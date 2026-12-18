@@ -1,7 +1,6 @@
 class Azuniverse < Formula
-  desc "Optional local host for the az* emulator family: shared identity, CA, discovery, clock and UI"
+  desc "Optional host and local workbench UI for the az* Azure emulator family"
   homepage "https://github.com/monk-eee/azuniverse"
-  version "0.3.0"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
