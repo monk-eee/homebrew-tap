@@ -1,7 +1,9 @@
 """Refresh only the URL and checksum fields of the tap's own formulae."""
 
 import hashlib
+from http.client import HTTPException
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -21,7 +23,7 @@ def api(product, path):
     return json.loads(subprocess.check_output(["gh", "api", f"repos/monk-eee/{product}/{path}"]))
 
 
-def require_release(product, tag):
+def release_ready(product, tag):
     ref = api(product, f"git/ref/tags/{tag}")["object"]
     if ref["type"] == "tag":
         ref = api(product, f"git/tags/{ref['sha']}")["object"]
@@ -34,10 +36,16 @@ def require_release(product, tag):
                f"?event=push&branch={tag}&head_sha={sha}")["workflow_runs"]
     if not runs or any(runs[0][k] != v for k, v in {
         "path": ".github/workflows/release.yml", "event": "push", "head_branch": tag,
-        "head_sha": sha, "status": "completed", "conclusion": "success",
+        "head_sha": sha,
     }.items()):
         raise ValueError(f"{product} {tag}: no successful tag release at {sha}")
     print(runs[0]["html_url"], flush=True)
+    if runs[0]["status"] in ("queued", "in_progress", "waiting", "pending", "requested"):
+        print(f"{product} {tag}: release still running; will retry next sync")
+        return False
+    if runs[0]["status"] != "completed" or runs[0]["conclusion"] != "success":
+        raise ValueError(f"{product} {tag}: release did not succeed at {sha}")
+    return True
 
 
 def digest(url):
@@ -62,7 +70,8 @@ def update(product, text, release):
     if tuple(map(int, new.split("."))) <= tuple(map(int, old.split("."))):
         return text
 
-    require_release(product, tag)
+    if not release_ready(product, tag):
+        return text
     base = root + tag + "/"
     assets = {item["name"]: item["digest"] for item in release["assets"]}
     with urlopen(base + "SHA256SUMS", timeout=60) as stream:
@@ -91,14 +100,25 @@ def update(product, text, release):
 
 def main():
     changes = {}
+    failed = []
     for product in PRODUCTS:
         path = Path("Formula", product + ".rb")
         original = path.read_text()
-        result = update(product, original, api(product, "releases/latest"))
+        try:
+            result = update(product, original, api(product, "releases/latest"))
+        except (ValueError, KeyError, OSError, HTTPException, subprocess.CalledProcessError) as error:
+            print(f"{product}: verification failed: {error}", flush=True)
+            failed.append(product)
+            continue
         if result != original:
             changes[path] = result
     for path, text in changes.items():
         path.write_text(text)
+    if changes and "GITHUB_OUTPUT" in os.environ:
+        with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+            print("verified=true", file=output)
+    if failed:
+        raise SystemExit("Failed verification: " + ", ".join(failed))
 
 
 if __name__ == "__main__":

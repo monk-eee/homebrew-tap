@@ -63,11 +63,13 @@ in the write-enabled job. Azforge need not publish a `.rb` file.
    branch to be up to date before merging. Select the checks after their
    first runs. Without this rule, GitHub will not enforce the test gate.
 3. Keep Issues enabled. [Failure reporting](.github/workflows/sync-alert.yml)
-   opens or updates **Homebrew release sync needs attention** for a failed
-   sync or a failed dispatched test. Watch the repository for issue updates.
+   opens or updates **Homebrew release sync needs attention** for an unsuccessful
+   sync or dispatched test, including cancellations and timeouts. Watch the
+   repository for issue updates.
 
-If a release is still running, wait for it to succeed, then rerun the sync.
-A failed verification proposes no changes. Investigate digest discrepancies
+An in-progress release waits for the next sync. A failed verification skips
+that product and raises an alert, but verified updates for other products
+can still reach review. Investigate digest discrepancies
 with the product maintainer before retrying. For an existing PR with missing
 checks, dispatch **Test Formula** on its `sync/releases-…` branch; a repeat
 sync skips an identical open proposal. Close obsolete proposals and merge

@@ -18,18 +18,19 @@ class ReleaseTests(unittest.TestCase):
             "head_sha": self.sha, "status": "completed", "conclusion": "success", "html_url": "run",
         }
 
-    def guard(self, status="ahead", **changes):
+    def guard(self, ancestry="ahead", **changes):
         with patch.object(sync, "api", side_effect=[
             {"object": {"type": "tag", "sha": "b" * 40}},
             {"object": {"type": "commit", "sha": self.sha}},
-            {"status": status},
+            {"status": ancestry},
             {"workflow_runs": [self.run | changes]},
         ]):
-            sync.require_release(self.product, self.release["tag_name"])
+            return sync.release_ready(self.product, self.release["tag_name"])
 
     def test_exact_tag_push_on_main(self):
-        self.guard()
-        for change in ({"status": "diverged"}, {"event": "workflow_dispatch"},
+        self.assertTrue(self.guard())
+        self.assertFalse(self.guard(status="in_progress", conclusion=None))
+        for change in ({"ancestry": "diverged"}, {"event": "workflow_dispatch"},
                        {"head_branch": "main"}, {"head_sha": "c" * 40},
                        {"path": ".github/workflows/ci.yml"}, {"conclusion": "failure"}):
             with self.subTest(change=change), self.assertRaises(ValueError):
@@ -51,7 +52,7 @@ class ReleaseTests(unittest.TestCase):
             {"name": name, "digest": "sha256:" + hashlib.sha256(data).hexdigest()}
             for name, data in files.items()
         ]
-        with patch.object(sync, "require_release"), patch.object(
+        with patch.object(sync, "release_ready", return_value=True), patch.object(
             sync, "urlopen", side_effect=lambda url, timeout: BytesIO(files[url.split("/")[-1]])
         ):
             updated = sync.update(self.product, self.formula, self.release)
@@ -60,3 +61,14 @@ class ReleaseTests(unittest.TestCase):
             for name in list(files):
                 with self.subTest(name=name), patch.dict(files, {name: b"corrupt"}), self.assertRaises(ValueError):
                     sync.update(self.product, self.formula, self.release)
+
+    def test_verified_product_survives_another_products_failure(self):
+        writes = {}
+        with patch.object(sync, "PRODUCTS", ("azbus", "azforge")), patch.object(
+            sync, "api", side_effect=[ValueError("invalid asset"), self.release]
+        ), patch.object(sync, "update", return_value="verified"), patch.object(
+            sync.Path, "write_text", lambda path, text: writes.update({path.name: text})
+        ), patch.dict(sync.os.environ, {}, clear=True):
+            with self.assertRaisesRegex(SystemExit, "azbus"):
+                sync.main()
+        self.assertEqual(writes, {"azforge.rb": "verified"})
