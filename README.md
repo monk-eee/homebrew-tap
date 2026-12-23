@@ -8,20 +8,23 @@ Official Homebrew formulae for the [Azuniverse](https://github.com/monk-eee/azun
 
 ```sh
 brew tap monk-eee/tap
-brew install azuniverse azuifer azcipher azbus
+brew install azuniverse azuifer azcipher azbus azguard azcrate azforge
 ```
 
-| Formula | Product | Latest |
-| --- | --- | --- |
-| `azuniverse` | [Azuniverse](https://github.com/monk-eee/azuniverse) shared local host (identity, CA, discovery, clock, UI) | `0.2.1` |
-| `azuifer` | [Azuifer](https://github.com/monk-eee/azuifer) local Azure Storage emulator | `0.5.0` |
-| `azcipher` | [Azcipher](https://github.com/monk-eee/azcipher) local Azure Key Vault emulator | `0.1.0` |
-| `azbus` | [Azbus](https://github.com/monk-eee/azbus) local Azure Service Bus emulator | `0.1.1` |
+| Formula | Product |
+| --- | --- |
+| [azuniverse](Formula/azuniverse.rb) | [Azuniverse](https://github.com/monk-eee/azuniverse) shared local host (identity, CA, discovery, clock, UI) |
+| [azuifer](Formula/azuifer.rb) | [Azuifer](https://github.com/monk-eee/azuifer) local Azure Storage emulator |
+| [azcipher](Formula/azcipher.rb) | [Azcipher](https://github.com/monk-eee/azcipher) local Azure Key Vault emulator |
+| [azbus](Formula/azbus.rb) | [Azbus](https://github.com/monk-eee/azbus) local Azure Service Bus emulator |
+| [azguard](Formula/azguard.rb) | [Azguard](https://github.com/monk-eee/azguard) local Microsoft Entra ID emulator |
+| [azcrate](Formula/azcrate.rb) | [Azcrate](https://github.com/monk-eee/azcrate) local Azure Container Registry emulator |
+| [azforge](Formula/azforge.rb) | [Azforge](https://github.com/monk-eee/azforge) local GitHub and Azure Repos emulator |
 
-Launch the full stack under one clock and identity:
+Start Azforge with the Azuniverse Workbench. Keep the sample repositories on loopback:
 
 ```sh
-azuniverse up --with azuifer,azcipher,azbus
+azuniverse up --with azforge --in-memory
 ```
 
 ## Install Starling
