@@ -5,23 +5,23 @@ class Azcrate < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/monk-eee/azcrate/releases/download/v0.1.4/azcrate-0.1.4-aarch64-apple-darwin.tar.gz"
-      sha256 "901fe350e3db02d0bf4327895d6c6046253f06cb366b2ae19b2055c6cb33347b"
+      url "https://github.com/monk-eee/azcrate/releases/download/v0.1.5/azcrate-0.1.5-aarch64-apple-darwin.tar.gz"
+      sha256 "c37f584af366434d67092aeb56c432c7e4e7be8300e3a8c378a7e6c3c58013ed"
     end
     on_intel do
-      url "https://github.com/monk-eee/azcrate/releases/download/v0.1.4/azcrate-0.1.4-x86_64-apple-darwin.tar.gz"
-      sha256 "d1f37f132d82d705fc0c6258bdf71884b243ae13523bb47c0d57358b11d269c5"
+      url "https://github.com/monk-eee/azcrate/releases/download/v0.1.5/azcrate-0.1.5-x86_64-apple-darwin.tar.gz"
+      sha256 "5857d067b467555a7f94585949fd8ae71189a246933d4557b2b8e03783120db9"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/monk-eee/azcrate/releases/download/v0.1.4/azcrate-0.1.4-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "a95be3b854f461a804923ec183258aec74e6fb00fd184ff473d5b416dae84af4"
+      url "https://github.com/monk-eee/azcrate/releases/download/v0.1.5/azcrate-0.1.5-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "d91f098d148c6de56bd03815f923a61440295a7dcb95f396cc491e58cea07014"
     end
     on_intel do
-      url "https://github.com/monk-eee/azcrate/releases/download/v0.1.4/azcrate-0.1.4-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "c402e4409561eb9511557bc6a672adec13e0f5a8e3dc20d2ebad61103e8c4b24"
+      url "https://github.com/monk-eee/azcrate/releases/download/v0.1.5/azcrate-0.1.5-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "af1073a3d2dd202b9eaf6359cb55ddea743e59f747dd9b1e89c3cc9ea969c4a3"
     end
   end
 
