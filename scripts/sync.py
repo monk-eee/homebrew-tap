@@ -23,15 +23,26 @@ def api(product, path):
     return json.loads(subprocess.check_output(["gh", "api", f"repos/monk-eee/{product}/{path}"]))
 
 
+def on_release_branch(product, sha):
+    def contains(head):
+        return head == sha or api(product, f"compare/{sha}...{head}?per_page=1")["status"] == "ahead"
+
+    if contains(api(product, "git/ref/heads/main")["object"]["sha"]):
+        return True
+    return any(
+        contains(branch["object"]["sha"])
+        for branch in api(product, "git/matching-refs/heads/release/")
+        if branch["ref"].startswith("refs/heads/release/")
+    )
+
+
 def release_ready(product, tag):
     ref = api(product, f"git/ref/tags/{tag}")["object"]
     if ref["type"] == "tag":
         ref = api(product, f"git/tags/{ref['sha']}")["object"]
     sha = ref["sha"]
-    if ref["type"] != "commit" or api(product, f"compare/{sha}...main?per_page=1")["status"] not in (
-        "ahead", "identical"
-    ):
-        raise ValueError(f"{product} {tag}: tag is not a commit on main")
+    if ref["type"] != "commit" or not on_release_branch(product, sha):
+        raise ValueError(f"{product} {tag}: tag is not a commit on main or a release/* branch")
     runs = api(product, "actions/workflows/release.yml/runs"
                f"?event=push&branch={tag}&head_sha={sha}")["workflow_runs"]
     if not runs or any(runs[0][k] != v for k, v in {

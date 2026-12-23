@@ -42,7 +42,9 @@ on `main`. The workflow uses this tap's `GITHUB_TOKEN`, not a product token.
 It opens a PR for review, never merges or pushes to `main`.
 
 For each newer stable `vX.Y.Z`, the tag must point to a commit on the
-product's `main`. The tag push's `release.yml` run must have succeeded at
+product's `main` or one of its `release/*` branches. Keep a release branch
+until the tap has verified its tag if the commit is not on `main`.
+The tag push's `release.yml` run must have succeeded at
 that commit, including any Apple Silicon release gates. The updater verifies
 `SHA256SUMS` against GitHub's asset digest and hashes the four macOS and
 Linux archives against both sources. It changes only archive URLs and

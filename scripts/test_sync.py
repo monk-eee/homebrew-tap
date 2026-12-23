@@ -18,23 +18,40 @@ class ReleaseTests(unittest.TestCase):
             "head_sha": self.sha, "status": "completed", "conclusion": "success", "html_url": "run",
         }
 
-    def guard(self, ancestry="ahead", **changes):
+    def guard(self, *branches, **changes):
         with patch.object(sync, "api", side_effect=[
             {"object": {"type": "tag", "sha": "b" * 40}},
             {"object": {"type": "commit", "sha": self.sha}},
-            {"status": ancestry},
+            {"object": {"sha": "c" * 40}},
+            *branches,
             {"workflow_runs": [self.run | changes]},
         ]):
             return sync.release_ready(self.product, self.release["tag_name"])
 
     def test_exact_tag_push_on_main(self):
-        self.assertTrue(self.guard())
-        self.assertFalse(self.guard(status="in_progress", conclusion=None))
-        for change in ({"ancestry": "diverged"}, {"event": "workflow_dispatch"},
+        self.assertTrue(self.guard({"status": "ahead"}))
+        self.assertFalse(self.guard({"status": "ahead"}, status="in_progress", conclusion=None))
+        for change in ({"event": "workflow_dispatch"},
                        {"head_branch": "main"}, {"head_sha": "c" * 40},
                        {"path": ".github/workflows/ci.yml"}, {"conclusion": "failure"}):
             with self.subTest(change=change), self.assertRaises(ValueError):
-                self.guard(**change)
+                self.guard({"status": "ahead"}, **change)
+
+    def test_release_branch_tip_or_ancestor_still_needs_exact_tag_run(self):
+        branch = {"ref": "refs/heads/release/1.0.0", "object": {"sha": self.sha}}
+        self.assertTrue(self.guard({"status": "diverged"}, [branch]))
+        with self.assertRaises(ValueError):
+            self.guard({"status": "diverged"}, [branch], head_sha="d" * 40)
+        branch["object"]["sha"] = "d" * 40
+        self.assertTrue(self.guard({"status": "behind"}, [branch], {"status": "ahead"}))
+
+    def test_tag_on_neither_main_nor_release_branch(self):
+        branches = [
+            {"ref": "refs/heads/release-preview", "object": {"sha": self.sha}},
+            {"ref": "refs/heads/release/0.9.0", "object": {"sha": "d" * 40}},
+        ]
+        with self.assertRaisesRegex(ValueError, "not a commit"):
+            self.guard({"status": "diverged"}, branches, {"status": "behind"})
 
     def test_never_downgrade_or_accept_preview(self):
         self.release["tag_name"] = "v0.0.0"
