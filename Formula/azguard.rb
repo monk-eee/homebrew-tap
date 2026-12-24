@@ -5,23 +5,23 @@ class Azguard < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/monk-eee/azguard/releases/download/v0.3.1/azguard-0.3.1-aarch64-apple-darwin.tar.gz"
-      sha256 "c821f9d4bef81e8cd77e36849f9c5aafbbf6aabf85029add9e85e6a53e321e37"
+      url "https://github.com/monk-eee/azguard/releases/download/v0.3.2/azguard-0.3.2-aarch64-apple-darwin.tar.gz"
+      sha256 "2ac97d4c034a0d456b2542bdd1b36d1ede312b8dcd298b76b6491767c30a2f1e"
     end
     on_intel do
-      url "https://github.com/monk-eee/azguard/releases/download/v0.3.1/azguard-0.3.1-x86_64-apple-darwin.tar.gz"
-      sha256 "1f5e08e8826d68d8aa39aac2235960c65c0f263605afd3ad4632c969d4b254a4"
+      url "https://github.com/monk-eee/azguard/releases/download/v0.3.2/azguard-0.3.2-x86_64-apple-darwin.tar.gz"
+      sha256 "08a3ca4ad12125fe8ce31851707d92899802764c04a657548897c23b6658d63f"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/monk-eee/azguard/releases/download/v0.3.1/azguard-0.3.1-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "1aa3b3cbb12ba8aa631545d451bb52d96baf8b672292abe07f6e6f2119ccb612"
+      url "https://github.com/monk-eee/azguard/releases/download/v0.3.2/azguard-0.3.2-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "3f4049852322bbee0c1f0dae71051255a54ad34d4a6c83862d7b02309294b794"
     end
     on_intel do
-      url "https://github.com/monk-eee/azguard/releases/download/v0.3.1/azguard-0.3.1-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "9d0185b46294a98d290348c4be203fbae31b8ac8e5e0af00575fdb6a405419cc"
+      url "https://github.com/monk-eee/azguard/releases/download/v0.3.2/azguard-0.3.2-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "76599fe10b1f008e2326b3f2ddc56109fd4bacef056b2c94ae42af390d0c5bed"
     end
   end
 

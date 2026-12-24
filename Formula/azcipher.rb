@@ -5,23 +5,23 @@ class Azcipher < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/monk-eee/azcipher/releases/download/v0.2.5/azcipher-0.2.5-aarch64-apple-darwin.tar.gz"
-      sha256 "d8972ca968f98aba95401138a422d59ca5562141ea97c585933977429f0d2877"
+      url "https://github.com/monk-eee/azcipher/releases/download/v0.2.6/azcipher-0.2.6-aarch64-apple-darwin.tar.gz"
+      sha256 "9b47f7072bb90f5fb4adc6c766cffd25a837ed497b52a4c12509fc7942b1a665"
     end
     on_intel do
-      url "https://github.com/monk-eee/azcipher/releases/download/v0.2.5/azcipher-0.2.5-x86_64-apple-darwin.tar.gz"
-      sha256 "b654af04ab6820a5e657fa7229c9e444fc1e966bcb9933cfa5f9b1bc82b8a2be"
+      url "https://github.com/monk-eee/azcipher/releases/download/v0.2.6/azcipher-0.2.6-x86_64-apple-darwin.tar.gz"
+      sha256 "b9cde10d2397204421ceaf06afc6cbc602d8a4bdf0894598353b5c49ec02c37a"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/monk-eee/azcipher/releases/download/v0.2.5/azcipher-0.2.5-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "f143811781d1bf853ba332a8d4c39d99ef4be2923490dc0cdfe038ef080f6d6c"
+      url "https://github.com/monk-eee/azcipher/releases/download/v0.2.6/azcipher-0.2.6-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "1c9f2c376d8d732fb89d1fa4698b67b9693efa5123dd50171a8fc132f46a0ffd"
     end
     on_intel do
-      url "https://github.com/monk-eee/azcipher/releases/download/v0.2.5/azcipher-0.2.5-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "6a82f5a65a5a8684c615ad16dc1f651c8e4843b0fcf205868bf5246160dfa08a"
+      url "https://github.com/monk-eee/azcipher/releases/download/v0.2.6/azcipher-0.2.6-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "7441daf9f5f9798d7500dae165fd8e9715ea833de341dbe531c5c232f886c3ec"
     end
   end
 
