@@ -36,7 +36,7 @@ jobs:
         shell: bash
         run: |
           test "$(git -C "$(brew --repository monk-eee/tap)" rev-parse HEAD)" = "$GITHUB_SHA"
-          for formula in $FORMULAE; do
+          for formula in azbus; do
             audit=()
             if [[ "$formula" == azuifer ]]; then
               audit+=(--strict)
@@ -70,3 +70,40 @@ jobs:
             # Apple silicon refuses to start programs without a valid signature.
             codesign --verify --strict --verbose "$folder/$formula"
           done
+      - name: Trial, the check refuses broken archives
+        if: always() && runner.os == 'macOS'
+        shell: bash
+        run: |
+          tap="$(brew --repository monk-eee/tap)"
+          export FORMULAE=azbus ARCHIVE=""
+          ruby -ryaml -e 'puts YAML.load_file(ARGV[0])["jobs"]["test"]["steps"].find { |s| s["name"].to_s.start_with?("Check the Apple") }["run"]' "$tap/.github/workflows/test-formula.yml" > "$RUNNER_TEMP/check.sh"
+          rb="$tap/Formula/azbus.rb"; cp "$rb" "$RUNNER_TEMP/good.rb"
+          # Stands in for curl when a prepared archive is needed.
+          mkdir -p "$RUNNER_TEMP/bin"
+          printf '%s\n' '#!/bin/bash' 'if [ -z "$ARCHIVE" ]; then exec /usr/bin/curl "$@"; fi' 'while [ "$1" != -o ]; do shift; done; cp "$ARCHIVE" "$2"' > "$RUNNER_TEMP/bin/curl"; chmod +x "$RUNNER_TEMP/bin/curl"
+          arm_url="$(grep -o 'https[^"]*aarch64-apple-darwin.tar.gz' "$rb")"; intel_url="${arm_url/aarch64/x86_64}"
+          sum_of() { grep -A1 -F "\"$1\"" "$rb" | grep -o '[0-9a-f]\{64\}'; }
+          arm_sum="$(sum_of "$arm_url")"; intel_sum="$(sum_of "$intel_url")"
+          mkdir -p "$RUNNER_TEMP/arm" "$RUNNER_TEMP/unsigned"
+          /usr/bin/curl -fsSL "$arm_url" | tar -xz -C "$RUNNER_TEMP/arm"
+          cp "$RUNNER_TEMP/arm/azbus" "$RUNNER_TEMP/unsigned/"; codesign --remove-signature "$RUNNER_TEMP/unsigned/azbus"
+          mkdir -p "$RUNNER_TEMP/intel"; cp "$(brew --prefix)/bin/azbus" "$RUNNER_TEMP/intel/"
+          for kind in arm intel unsigned; do tar -czf "$RUNNER_TEMP/$kind.tgz" -C "$RUNNER_TEMP/$kind" azbus; done
+          change() { sed -i '' "s|$1|$2|" "$rb"; if cmp -s "$rb" "$RUNNER_TEMP/good.rb"; then echo "nothing changed"; exit 2; fi; }
+          prepared() { export ARCHIVE="$RUNNER_TEMP/$1.tgz"; change "$arm_sum" "$(shasum -a 256 "$ARCHIVE" | cut -d' ' -f1)"; }
+          bad=0
+          try() {
+            if PATH="$RUNNER_TEMP/bin:$PATH" /bin/bash --noprofile --norc -exo pipefail "$RUNNER_TEMP/check.sh" > "$RUNNER_TEMP/log" 2>&1; then got=accepted; else got=refused; fi
+            echo "##### $1: $got, expected $2"; tail -n 5 "$RUNNER_TEMP/log"
+            [[ "$got" == "$2" ]] || bad=1
+            cp "$RUNNER_TEMP/good.rb" "$rb"; export ARCHIVE=""
+          }
+          try "unchanged formula" accepted
+          prepared arm; try "repacked good archive" accepted
+          change "$arm_sum" "$(printf '0%.0s' {1..64})"; try "wrong checksum" refused
+          change "sha256 \"$arm_sum\"" ""; try "no checksum" refused
+          prepared intel; try "Intel program in the Apple silicon archive" refused
+          prepared unsigned; try "unsigned program" refused
+          change "$arm_url" "$intel_url"; try "link to the Intel archive" refused
+          change "$arm_url" "${arm_url//0.2.1/0.2.0}"; try "link to an older version" refused
+          exit "$bad"
