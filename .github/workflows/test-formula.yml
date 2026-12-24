@@ -5,16 +5,27 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "15 12 * * *"
 
 permissions:
   contents: read
+
+concurrency:
+  # Only an older run of the same pull request is cancelled.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  FORMULAE: starling azuniverse azuifer azcipher azbus azguard azcrate azforge
 
 jobs:
   test:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, ubuntu-24.04]
+        # Apple silicon Macs are scarce, so only the nightly run waits for one.
+        os: ${{ fromJSON(github.event_name == 'schedule' && '["macos-15"]' || '["macos-15-intel", "ubuntu-24.04"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
@@ -25,7 +36,7 @@ jobs:
         shell: bash
         run: |
           test "$(git -C "$(brew --repository monk-eee/tap)" rev-parse HEAD)" = "$GITHUB_SHA"
-          for formula in starling azuniverse azuifer azcipher azbus azguard azcrate azforge; do
+          for formula in $FORMULAE; do
             audit=()
             if [[ "$formula" == azuifer ]]; then
               audit+=(--strict)
@@ -39,4 +50,23 @@ jobs:
             if [[ "$formula" == azuifer ]]; then
               "$(brew --prefix monk-eee/tap/azuifer)/bin/azuifer" doctor
             fi
+          done
+      - name: Check the Apple silicon archives without an Apple silicon Mac
+        if: runner.os == 'macOS' && runner.arch == 'X64'
+        shell: bash
+        run: |
+          for formula in $FORMULAE; do
+            echo "=== Checking the Apple silicon archive of $formula ==="
+            file="$(brew --repository monk-eee/tap)/Formula/$formula.rb"
+            intel="$(grep -o 'https://[^"]*-x86_64-apple-darwin\.tar\.gz' "$file")"
+            # The same release as the Intel archive that was just installed.
+            url="${intel/x86_64/aarch64}"
+            checksum="$(grep -F -A1 "\"$url\"" "$file" | sed -n 's/.*sha256 "\(.*\)"$/\1/p')"
+            folder="$(mktemp -d "$RUNNER_TEMP/$formula.XXXXXX")"
+            curl -fsSL --retry 3 -o "$folder/archive.tar.gz" "$url"
+            shasum -a 256 -c <<< "$checksum  $folder/archive.tar.gz"
+            tar -xzf "$folder/archive.tar.gz" -C "$folder"
+            test "$(lipo -archs "$folder/$formula")" = arm64
+            # Apple silicon refuses to start programs without a valid signature.
+            codesign --verify --strict --verbose "$folder/$formula"
           done
