@@ -5,23 +5,23 @@ class Azuniverse < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/monk-eee/azuniverse/releases/download/v0.3.9/azuniverse-0.3.9-aarch64-apple-darwin.tar.gz"
-      sha256 "e70e62a528f05cb85d2eaf1b31ed459cef0ecac14d7125fa74024a07ce7fa364"
+      url "https://github.com/monk-eee/azuniverse/releases/download/v0.4.0/azuniverse-0.4.0-aarch64-apple-darwin.tar.gz"
+      sha256 "6f878573a39280bc3523947b3b904cfba7b7d69d2158549fe3c19ae5e975bc43"
     end
     on_intel do
-      url "https://github.com/monk-eee/azuniverse/releases/download/v0.3.9/azuniverse-0.3.9-x86_64-apple-darwin.tar.gz"
-      sha256 "a2333e8f0dd498d99857f91ef6deb3c37bcf8b69405b08e9fc021ada6b489388"
+      url "https://github.com/monk-eee/azuniverse/releases/download/v0.4.0/azuniverse-0.4.0-x86_64-apple-darwin.tar.gz"
+      sha256 "d2c2404b3c7299db89a757035f2cb93eef50bfa338bedad14ca4f25120f48c1a"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/monk-eee/azuniverse/releases/download/v0.3.9/azuniverse-0.3.9-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "40a72ad46db5f0372787f7391e8a492e506f49fabf0ed17f3a587c472e579670"
+      url "https://github.com/monk-eee/azuniverse/releases/download/v0.4.0/azuniverse-0.4.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "0d857ae4b9e8d2b7ae418ca3621ce27b1ead0b9c37715f3471b373df09eaf06d"
     end
     on_intel do
-      url "https://github.com/monk-eee/azuniverse/releases/download/v0.3.9/azuniverse-0.3.9-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "1da67b77876e75815346eff3d28ae39ee06612d6079ce9ca4f1812f58b39777b"
+      url "https://github.com/monk-eee/azuniverse/releases/download/v0.4.0/azuniverse-0.4.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "d5f5139bbe0d338b4faa30a8185e1d7b18b3b3f5e16d1c1f95476c6104b65eba"
     end
   end
 
