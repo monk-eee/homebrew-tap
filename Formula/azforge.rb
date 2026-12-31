@@ -5,23 +5,23 @@ class Azforge < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/monk-eee/azforge/releases/download/v0.1.5/azforge-0.1.5-aarch64-apple-darwin.tar.gz"
-      sha256 "e0333f47e61bbcb871c356f5a4668fb2af4451057830962c119aa700cfa013e4"
+      url "https://github.com/monk-eee/azforge/releases/download/v0.1.6/azforge-0.1.6-aarch64-apple-darwin.tar.gz"
+      sha256 "2ec408822bb454e824359c28961d1a0078edaed8bc7bac83788c41aa33d48c88"
     end
     on_intel do
-      url "https://github.com/monk-eee/azforge/releases/download/v0.1.5/azforge-0.1.5-x86_64-apple-darwin.tar.gz"
-      sha256 "6158c7b8c6d906fbb9846f310db3f634c44367635b581837446233e2253063c8"
+      url "https://github.com/monk-eee/azforge/releases/download/v0.1.6/azforge-0.1.6-x86_64-apple-darwin.tar.gz"
+      sha256 "18e44a59ba56ed6da4e6dedc4e8a4faea09c07d5b763c6698a60e049c44e108f"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/monk-eee/azforge/releases/download/v0.1.5/azforge-0.1.5-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "e375e453395f4a4901aeb913d530fc52d46c51799e0bcbafb752e256890c83c8"
+      url "https://github.com/monk-eee/azforge/releases/download/v0.1.6/azforge-0.1.6-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "47b6f715e57c646deddbeeee210aef73a31d73b707fa9daa20fcb4373c54131b"
     end
     on_intel do
-      url "https://github.com/monk-eee/azforge/releases/download/v0.1.5/azforge-0.1.5-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "88c0ba7682f877fe0ef22424c2fa46a8a5adec528cbe97fc35e5ccdfd0c71fc7"
+      url "https://github.com/monk-eee/azforge/releases/download/v0.1.6/azforge-0.1.6-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "f47c4ebbec96e3101ef23fbd8556d54ef189efbcccd9095335742a27e5747de7"
     end
   end
 
