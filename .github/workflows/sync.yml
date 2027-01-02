@@ -1,0 +1,49 @@
+name: Check stable releases
+
+on:
+  schedule:
+    - cron: '23 */4 * * *'
+  workflow_dispatch:
+
+concurrency: stable-release-sync
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main' && github.repository == 'monk-eee/homebrew-tap'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Verify each product independently
+        id: verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/sync.py
+      - name: Propose updates and explicitly test the new head
+        if: ${{ !cancelled() && steps.verify.outputs.verified == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add -- Formula
+          prefix="sync/releases-$(git write-tree)-"
+          existing=$(gh pr list --base main --json headRefName,url \
+            --jq ".[] | select(.headRefName | startswith(\"$prefix\")) | .url")
+          if [[ -n "$existing" ]]; then
+            echo "Already proposed: $existing"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -s -m 'chore: update verified stable release archives'
+          branch="$prefix$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git push origin "HEAD:refs/heads/$branch"
+          gh pr create --base main --head "$branch" \
+            --title 'Update Homebrew archives to verified stable releases' \
+            --body "Verified all four archives per updated formula in [the sync run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). Wait for Test Formula on macOS and Linux before merging."
+          gh workflow run test-formula.yml --ref "$branch"
